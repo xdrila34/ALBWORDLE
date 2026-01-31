@@ -1,0 +1,56 @@
+<!-- templates/admin.html - Admin dashboard -->
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+    <h2>Admin Panel</h2>
+    <h3>Sugjerime të Reja</h3>
+    <table class="table">
+        <thead><tr><th>ID</th><th>Fjalë</th><th>Email</th><th>Komenti</th><th>Veprime</th></tr></thead>
+        <tbody>
+            {% for sug in suggestions %}
+                {% if not sug.approved %}
+                    <tr>
+                        <td>{{ sug.id }}</td>
+                        <td>{{ sug.suggested_word }}</td>
+                        <td>{{ sug.email }}</td>
+                        <td>{{ sug.comment }}</td>
+                        <td>
+                            <form action="{{ url_for('approve', sug_id=sug.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Aprovo</button>
+                            </form>
+                            <form action="{{ url_for('reject', sug_id=sug.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm">Refuzo</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Fjalët Ekzistuese</h3>
+    <table class="table">
+        <thead><tr><th>ID</th><th>Fjalë</th><th>Shtuar Në</th><th>Veprime</th></tr></thead>
+        <tbody>
+            {% for word in words %}
+                <tr>
+                    <td>{{ word.id }}</td>
+                    <td>{{ word.word }}</td>
+                    <td>{{ word.added_at }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_word', word_id=word.id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Fshi</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Shto Fjalë të Re</h3>
+    <form method="POST">
+        {{ add_form.hidden_tag() }}
+        <div class="mb-3">
+            {{ add_form.word.label }} {{ add_form.word(class="form-control") }}
+        </div>
+        {{ add_form.submit(class="btn btn-primary") }}
+    </form>
+{% endblock %}

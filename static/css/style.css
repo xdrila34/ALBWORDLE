@@ -1,0 +1,70 @@
+/* static/css/style.css - Custom styles for game UI */
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-rows: repeat(6, 60px);
+    grid-gap: 5px;
+    width: 300px;
+}
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    grid-gap: 5px;
+}
+.cell {
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background-color: white;
+    transition: background-color 0.3s, transform 0.3s;
+}
+.cell.green { background-color: #6aaa64; color: white; }
+.cell.yellow { background-color: #c9b458; color: white; }
+.cell.gray { background-color: #787c7e; color: white; }
+.cell.flip { animation: flip 0.5s; }
+
+@keyframes flip {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0); }
+}
+
+/* Keyboard */
+.keyboard {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    gap: 5px;
+}
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+.key {
+    background-color: #d3d6da;
+    border: none;
+    border-radius: 4px;
+    color: black;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    height: 58px;
+    text-transform: uppercase;
+    width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.key.wide { width: 65px; }
+.key.green { background-color: #6aaa64; color: white; }
+.key.yellow { background-color: #c9b458; color: white; }
+.key.gray { background-color: #787c7e; color: white; }
+
+/* Albanian flag colors inspiration: green/yellow/gray scheme like Wordle, with red/black accents if needed */
+body { background-color: #f8f9fa; } /* Light gray */

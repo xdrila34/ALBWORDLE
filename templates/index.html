@@ -1,0 +1,12 @@
+<!-- templates/index.html - Game page -->
+{% extends 'base.html' %}
+{% block title %}Luaj Fjalëdle{% endblock %}
+{% block content %}
+    <h1 class="text-center">Fjalëdle - Albanian Wordle</h1>
+    <div id="grid" class="grid mx-auto"></div>
+    <div id="keyboard" class="keyboard mx-auto mt-3"></div>
+    <div id="message" class="text-center mt-3"></div>
+{% endblock %}
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
